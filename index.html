@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Pemesanan Tiket Bioskop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Layar Malam</a>
+  <nav><a href="#katalog">Katalog</a><a href="#pesan">Pesan</a><a href="#dashboard">Dashboard</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Pilih film. Pilih kursi waktu. Selesai.</h1>
+    <p>Demo sistem pemesanan tiket bioskop dengan Bubble Sort dan Linear Search yang benar-benar berjalan.</p>
+    <a class="btn" href="#katalog">Lihat katalog film</a>
+  </div>
+  <div class="beam" aria-hidden="true"></div>
+</section>
+
+<main>
+<section id="katalog">
+  <h2>Katalog film</h2>
+  <p class="note">Jadwal dan harga adalah data simulasi, bukan informasi bioskop resmi. Poster dari file yang Anda sediakan.</p>
+  <div class="grid" id="filmGrid"></div>
+</section>
+
+<section id="pesan">
+  <h2>Form pemesanan</h2>
+  <div class="panel split">
+    <div class="booking">
+      <label>Nama pemesan<input id="nama" maxlength="30" placeholder="Contoh: Andini"></label>
+      <label>Film<select id="film"></select></label>
+      <label>Jadwal tayang<select id="jam"></select></label>
+      <label>Jumlah tiket<input id="jumlah" type="number" min="1" max="10" value="1"></label>
+    </div>
+    <aside class="summary">
+      <h3>Ringkasan</h3>
+      <dl id="ringkasan"></dl>
+      <p class="total">Total <strong id="totalHarga">Rp 0</strong></p>
+      <button class="btn" id="btnPesan">Konfirmasi pemesanan</button>
+    </aside>
+  </div>
+</section>
+
+<section id="dashboard">
+  <h2>Dashboard pemesanan</h2>
+  <div class="stats">
+    <div><span id="statBooking">0</span>booking</div>
+    <div><span id="statTiket">0</span>tiket terjual</div>
+    <div><span id="statTotal">Rp 0</span>total nilai</div>
+  </div>
+  <div class="panel tools">
+    <button class="btn ghost" id="btnSort">Urutkan total harga (Bubble Sort)</button>
+    <form id="formCari">
+      <input id="cari" placeholder="ID Booking, mis. BK003" aria-label="ID Booking">
+      <button class="btn" type="submit">Cari (Linear Search)</button>
+      <button class="btn ghost" type="button" id="btnReset">Reset</button>
+    </form>
+  </div>
+  <p class="algo" id="algoInfo" aria-live="polite">Belum ada proses. Coba urutkan atau cari data.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ID</th><th>Nama</th><th>Film</th><th>Jadwal</th><th>Tiket</th><th>Total</th><th></th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="detail" id="detail" hidden></div>
+</section>
+</main>
+
+<footer>
+  <strong>Sistem Pemesanan Tiket Bioskop</strong>
+  <p>Proyek pembelajaran Algoritma dan Pemrograman. Website ini hanya demo simulasi; data disimpan di localStorage browser.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
